@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>BhashaBiz – Your Business. Your Language. Your AI.</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--p:#145C43;--bg:#F8F9F5;--s:#E9F2EB;--a:#E6B85C;--t:#1F2933;--d:#D9534F}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t)}
+.wrap{max-width:1000px;margin:auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{color:var(--p);margin:0;font-size:24px}h3{margin:0 0 8px}.sub{color:#667;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 8px #0001;min-width:0}
+.big{font-size:26px;font-weight:700;color:var(--p)}
+button{border:0;border-radius:12px;padding:10px 14px;font-size:15px;min-height:44px;background:var(--p);color:#fff;cursor:pointer}
+button.alt{background:var(--s);color:var(--p)}button.sm{font-size:13px;padding:8px 10px;min-height:36px}
+button.mic{width:72px;height:72px;border-radius:50%;font-size:30px}button.rec{background:var(--d);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #ccd;font-size:16px;min-height:44px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msg{background:var(--s);padding:12px;border-radius:12px;margin:10px 0}.err{background:#fde;color:#a00}
+table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #eee}
+.neg{color:var(--d);font-weight:700}.ok{color:var(--p);font-weight:700}.low{color:var(--d);font-weight:700}
+.wa{background:#dcf8c6;padding:8px;border-radius:10px;margin:6px 0;font-size:14px}
+@media(max-width:640px){.wrap{padding:12px}input{flex:1 1 100%;order:3}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>BhashaBiz</h1><div class="sub">Your Business. Your Language. Your AI.</div></div>
+    <div class="row"><button class="alt sm" id="reset">Reset demo</button><button class="alt" id="lang">English</button></div>
+  </header>
+  <p id="hello"></p>
+
+  <div class="card">
+    <div class="row">
+      <button class="mic" id="mic" aria-label="Record">🎤</button><span id="timer"></span>
+      <input id="txt" autocomplete="off"/>
+      <button id="send">Send</button>
+    </div>
+    <div class="row" id="ex" style="margin-top:8px"></div>
+    <div id="reply"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="sub" id="l1"></div><div class="big" id="sales">₹0</div></div>
+    <div class="card"><div class="sub" id="l2"></div><div class="big" id="due">₹0</div></div>
+    <div class="card"><div class="sub" id="l3"></div><div class="big" id="lowc">0</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3 id="h1"></h3><table id="khata"></table></div>
+    <div class="card"><h3 id="h2"></h3><table id="stock"></table></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3 id="h3"></h3><div id="recent"></div></div>
+    <div class="card"><h3 id="h4"></h3><div id="wa"></div></div>
+  </div>
+  <p class="sub">Demo mode: data is stored only in this browser (localStorage). Reminders are simulated and nothing is actually sent.</p>
+</div>
+
+<script src="script.js">
+</script>
+</body>
+</html>
