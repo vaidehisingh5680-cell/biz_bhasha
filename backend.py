@@ -18,11 +18,7 @@ FRONT_DIRS = [BASE.parent / "frontend", BASE.parent]          # index.html in ..
 FRONT_FILES = {"index.html", "style.css", "script.js"}
 
 app = FastAPI(title="BhashaBiz")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",")],
-    allow_methods=["*"], allow_headers=["*"],
-)
+
 
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -30,7 +26,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://YOUR-VERCEL-DOMAIN.vercel.app"
+        "https://https://bhashabiz.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -227,11 +223,13 @@ def _front(name):
         if f.is_file(): return f
     return None
 
-@app.get("/", include_in_schema=False)
-def index():
-    f = _front("index.html")
-    if not f: raise HTTPException(404, "index.html not found (keep it in the repo root or ../frontend)")
-    return FileResponse(f)
+@app.get("/")
+def home():
+    return {
+        "message": "BhashaBiz Backend is running!",
+        "status": "online",
+        "docs": "/docs"
+    }
 
 @app.get("/{filename}", include_in_schema=False)
 def static_file(filename: str):
