@@ -1,5 +1,5 @@
 /* BhashaBiz frontend logic */
-const API = window.API_URL || (location.port === "8000" ? "" : "http://127.0.0.1:8000");
+const API_URL = "https://bhasha-biz-6.onrender.com";
 const $ = (id) => document.getElementById(id);
 const micBtn = $("micButton") || $("mic");
 
