@@ -24,6 +24,19 @@ app.add_middleware(
     allow_methods=["*"], allow_headers=["*"],
 )
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://YOUR-VERCEL-DOMAIN.vercel.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 def db():
     c = sqlite3.connect(DB); c.row_factory = sqlite3.Row; return c
 
